@@ -1,4 +1,4 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 import LandingLogo from '../../images/icon/landing-logo.svg';
 import './Promo.css';
 
@@ -8,13 +8,12 @@ function Promo() {
       <section className="section promo">
         <div className="promo__description">
           <h1 className="promo__title">
-            Учебный проект студента факультета Веб&#8209;разработки.
+            Movies Explorer — каталог фильмов.
           </h1>
           <h2 className="promo__learn-more">
-            Листайте ниже, чтобы узнать больше про этот проект и&nbsp;его
-            создателя.
+            Учебное React-приложение с поиском, фильтрами и собственным списком избранного.
           </h2>
-          <button className="promo__learn-btn">Узнать больше</button>
+          <Link className="promo__learn-btn" to="/movies">Открыть каталог</Link>
         </div>
         <img
           className="promo__logo"

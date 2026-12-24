@@ -27,3 +27,26 @@ img {
   font-size: 0;
   background-color: #202020;
 }
+
+.catalog-title { font-size: clamp(24px, 4vw, 36px); margin: 0 0 12px; }
+.demo-notice { color: #b6b6b6; font-size: 14px; line-height: 1.5; margin: 0 0 24px; }
+.catalog-count { color: #b6b6b6; margin-bottom: 20px; }
+.catalog-empty { text-align: center; padding: 48px 12px; }
+.movies-cardlist { grid-template-rows: none; }
+.movies-card__duration { flex: 0 0 auto; }
+.movies-card__title { min-width: 0; }
+.movies-card__save-active { background-image: none; background-color: #3ddc84; color: #17241b; }
+.header__burger { border: 0; background-color: transparent; }
+.promo__learn-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.demo-profile { max-width: 520px; padding: 110px 24px 60px; margin: auto; gap: 20px; }
+.demo-profile .profile__welcome { margin: 0; }
+.demo-profile .profile__logout-button { cursor: pointer; margin-top: 20px; }
+.about-me__info { display: block; }
+.about-me__profile { max-width: 720px; }
+:focus-visible { outline: 2px solid #4285f4; outline-offset: 3px; }
+@media (max-width: 767px) {
+  .about-me__info { display: block; }
+  .header__navigation.burger-active { right: 0; }
+}
+.catalog-count, .catalog-empty, .demo-profile p, .demo-profile a, .login p { font-size: 15px; line-height: 1.5; }
+.catalog-empty { margin: 0; }

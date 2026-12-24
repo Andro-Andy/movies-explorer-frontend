@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-
 import Main from '../Main/Main';
 import Movies from '../Movies/Movies';
 import SavedMovies from '../SavedMovies/SavedMovies';
@@ -9,59 +8,44 @@ import Login from '../Login/Login';
 import Register from '../Register/Register';
 import Header from '../Header/Header';
 import Footer from '../Footer/Footer';
-import Loader from '../Loader/Loader';
 import PageNotFound from '../PageNotFound/PageNotFound';
+import { readSaved, SAVED_KEY, toggleSaved } from '../../utils/movies';
 import './App.css';
 
 function App() {
-  // для проверки без авторизации
-  // const [isLogged, setIsLogged] = React.useState(false);
-
-  // для проверки с авторизацией пользователя:
-  const [isLogged, setIsLogged] = React.useState(true);
-
-  const [viewHeader, setViewHeader] = useState(true);
-  const [isLoading, setIsLoading] = useState(true);
-  const location = useLocation();
+  const [savedIds, setSavedIds] = useState(() => readSaved(window.localStorage));
+  const [storageError, setStorageError] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
-  }, []);
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
+      setStorageError(false);
+    } catch {
+      setStorageError(true);
+    }
+  }, [savedIds]);
 
-  const shouldShowFooter = ['/movies', '/saved-movies', '/'].includes(
-    location.pathname
-  );
+  const onToggle = id => setSavedIds(ids => toggleSaved(ids, id));
+  const showHeader = ['/', '/movies', '/saved-movies', '/profile'].includes(pathname);
+  const showFooter = ['/', '/movies', '/saved-movies'].includes(pathname);
 
   return (
     <div className="page">
-      {viewHeader && <Header isLogged={isLogged} setIsLogged={setIsLogged} />}
-      <main >
-        {isLoading ? (
-          <Loader />
-        ) : (
-          <Routes>
-            <Route path="/" element={<Main />} />
-            <Route path="/movies" element={<Movies />} />
-            <Route path="/saved-movies" element={<SavedMovies />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route
-              path="/signin"
-              element={<Login setViewHeader={setViewHeader} />}
-            />
-            <Route
-              path="/signup"
-              element={<Register setViewHeader={setViewHeader} />}
-            />
-            <Route
-              path="*"
-              element={<PageNotFound setViewHeader={setViewHeader} />}
-            />
-          </Routes>
-        )}
+      {showHeader && <Header isLogged />}
+      <main>
+        {storageError && <p className="demo-notice" role="status">Избранное доступно только до закрытия страницы: браузер не сохраняет данные.</p>}
+        <Routes>
+          <Route path="/" element={<Main />} />
+          <Route path="/movies" element={<Movies savedIds={savedIds} onToggle={onToggle} />} />
+          <Route path="/saved-movies" element={<SavedMovies savedIds={savedIds} onToggle={onToggle} />} />
+          <Route path="/profile" element={<Profile onReset={() => setSavedIds([])} />} />
+          <Route path="/signin" element={<Login />} />
+          <Route path="/signup" element={<Register />} />
+          <Route path="*" element={<PageNotFound />} />
+        </Routes>
       </main>
-      {shouldShowFooter && <Footer />}
+      {showFooter && <Footer />}
     </div>
   );
 }

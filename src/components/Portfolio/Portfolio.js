@@ -7,21 +7,21 @@ function Portfolio() {
       <nav className="portfolio__navigation">
         <ul className="portfolio__list-items">
           <li className="portfolio__list-item">
-            <a className="portfolio__item link" href="https://github.com/Andro-Andy/how-to-learn" target="_blank" >
+            <a className="portfolio__item link" href="https://github.com/Andro-Andy/how-to-learn" target="_blank" rel="noreferrer" >
               Статичный сайт
-              <button className="portfolio__btn-arrow"></button>
+              <span aria-hidden="true" className="portfolio__btn-arrow" />
             </a>
           </li>
           <li className="portfolio__list-item">
-            <a className="portfolio__item link" href="https://github.com/Andro-Andy/russian-travel" target="_blank">
+            <a className="portfolio__item link" href="https://github.com/Andro-Andy/russian-travel" target="_blank" rel="noreferrer">
               Адаптивный сайт
-              <button className="portfolio__btn-arrow"></button>
+              <span aria-hidden="true" className="portfolio__btn-arrow" />
             </a>
           </li>
           <li className="portfolio__list-item">
-            <a className="portfolio__item link" href="https://github.com/Andro-Andy/mesto" target="_blank">
+            <a className="portfolio__item link" href="https://github.com/Andro-Andy/mesto" target="_blank" rel="noreferrer">
               Одностраничное приложение
-              <button className="portfolio__btn-arrow"></button>
+              <span aria-hidden="true" className="portfolio__btn-arrow" />
             </a>
           </li>
         </ul>

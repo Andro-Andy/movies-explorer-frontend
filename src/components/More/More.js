@@ -1,10 +1,4 @@
-import React from 'react'
-import './More.css'
-
-function More() {
-    return (
-        <button className='more__btn'>Ещё</button>
-    )
-};
-
-export default More
+import './More.css';
+export default function More({ onClick }) {
+  return <button type="button" className="more__btn" onClick={onClick}>Ещё</button>;
+}

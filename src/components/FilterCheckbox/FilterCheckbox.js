@@ -1,18 +1,9 @@
-import React from 'react';
 import './FilterCheckbox.css';
-
-function FilterCheckbox() {
+export default function FilterCheckbox({ checked, onChange }) {
   return (
-    <div className='checkbox'>
-      <input
-        className='checkbox__input'
-        type='checkbox'
-        id='checkbox'
-      />
-      <label className='checkbox__label' htmlFor='checkbox' />
-      <span className='checkbox__capture'>Короткометражки</span>
-    </div>
+    <label className="checkbox">
+      <input className="checkbox__input" type="checkbox" checked={checked} onChange={event => onChange(event.target.checked)} />
+      <span className="checkbox__capture">Короткометражки (до 40 минут)</span>
+    </label>
   );
 }
-
-export default FilterCheckbox;

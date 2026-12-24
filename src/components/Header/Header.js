@@ -4,7 +4,6 @@ import headerLogo from '../../images/icon/logo-header.svg';
 import Navigation from '../Navigation/Navigation';
 import AuthNav from '../AuthNav/AuthNav';
 import './Header.css';
-import Logo from '../Logo/Logo';
 
 function Header({ isLogged }) {
   const location = useLocation();
@@ -22,7 +21,7 @@ function Header({ isLogged }) {
         />
       </Link>
       {isLogged && (
-        <div onClick={(e) => setBurger(true)} className="header__burger"></div>
+        <button type="button" aria-label="Открыть меню" aria-expanded={burger} onClick={() => setBurger(true)} className="header__burger"></button>
       )}
       {isLogged ? (
         <Navigation burger={burger} setBurger={setBurger} />

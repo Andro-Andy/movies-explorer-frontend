@@ -1,14 +1,10 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import './PageNotFound.css';
 
-function PageNotFound({ setViewHeader }) {
+function PageNotFound() {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    setViewHeader(false);
-  }, []);
 
 
   const goBackToMain = () => {

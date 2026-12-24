@@ -17,7 +17,7 @@ function Footer() {
               </a>
             </li>
             <li>
-              <a className="footer__link" href='https://github.com/Yandex-Practicum'>
+              <a className="footer__link" href='https://github.com/Andro-Andy/movies-explorer-frontend'>
                 Github
               </a>
             </li>

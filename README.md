@@ -1,66 +1,56 @@
-# [Макет Figma](https://www.figma.com/file/6FMWkB94wE7KTkcCgUXtnC/light-1?type=design&node-id=891-3857&mode=design&t=2o1n0jVrlmCiWxAF-0)
-maket dark-4
-# Getting Started with Create React App
+# Movies Explorer
 
-### `npm start`
+Учебное SPA на React для поиска фильмов и составления личного списка избранного. Начат в качестве дипломного проекта курса «Веб-разработчик» Яндекс Практикума. В обновлённой версии исходная вёрстка сохранена, а сценарии каталога доработаны с помощью AI и проверок.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Возможности
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Адаптивный каталог из 12 тестовых карточек с названиями, изображениями и условной длительностью.
+- Поиск по названию без учёта регистра; короткометражки до 40 минут включительно.
+- Порционная загрузка карточек кнопкой «Ещё» (локальные данные).
+- Добавление и удаление фильмов из избранного; отдельная страница сохранённых фильмов.
+- Сохранение списка в localStorage, в том числе после перезагрузки. Некорректные данные хранилища не ломают приложение.
+- Маршрутизация, мобильная навигация, демо-профиль, состояния пустого результата и страницы 404.
 
-### `npm test`
+## Стек
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+JavaScript (ES6+), React 18, React Router 6, CSS (БЭМ), Create React App, Jest, React Testing Library.
 
-### `npm run build`
+## Запуск локально
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm ci
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Откройте http://localhost:3000/#/movies. Бэкенд, API-ключи и регистрация не требуются.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm test -- --watchAll=false
+npm run build
+```
 
-### `npm run eject`
+Готовая статическая сборка — папка `build/`. HashRouter и относительные пути поддерживают размещение в подкаталоге статического хостинга. Для GitHub Pages можно публиковать содержимое `build/` из отдельной ветки (добавить `.nojekyll`).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Как устроен код
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Участок | Назначение |
+|---|---|
+| `src/components/App/` | Маршруты, общее состояние списка избранного, синхронизация с localStorage |
+| `src/components/Movies/` | Поисковый запрос, фильтрация, количество видимых карточек |
+| `src/components/MoviesCardList/` и `MoviesCard/` | Отображение карточек; действия передаются через props |
+| `src/utils/movies.js` | Локальные данные, чистые функции поиска, избранного и чтения хранилища |
+| `src/App.test.js` | Проверки фильтров, избранного, ошибок хранилища и основных пользовательских сценариев |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Что попробовать
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Открыть раздел «Фильмы», нажать «Ещё».
+2. Найти «дизайне», сохранить найденную карточку.
+3. Открыть «Сохранённые фильмы», перезагрузить страницу и удалить карточку.
+4. Вернуться в каталог, включить фильтр короткометражек.
+5. Открыть демо-профиль: реальные учётные записи не требуются.
 
-## Learn More
+## Ограничения
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Каталог предназначен для обучения; названия и длительность карточек — демонстрационные данные, не база кинопроката. Запросов к внешнему API здесь нет. Реальная регистрация, вход и редактирование серверного профиля пока не реализованы: формы не принимают пароли и не создают аккаунты. localStorage не является серверным хранилищем или механизмом авторизации. Для следующего этапа можно подключить собственный API с настоящей авторизацией, валидацией и обработкой сетевых ошибок.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+[Исходный макет Figma](https://www.figma.com/file/6FMWkB94wE7KTkcCgUXtnC/light-1?type=design&node-id=891-3857&mode=design&t=2o1n0jVrlmCiWxAF-0) · [Портфолио Andro](https://andro-andy.github.io/frontend-portfolio/) · [GitHub](https://github.com/Andro-Andy)

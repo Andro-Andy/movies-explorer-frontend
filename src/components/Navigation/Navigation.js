@@ -9,9 +9,9 @@ function Navigation({ burger, setBurger }) {
     <section className={cn('header__navigation', { 'burger-active': burger })}>
       <button
         onClick={() => setBurger(false)}
-        className="header__close-burger"
+        type="button" aria-label="Закрыть меню" className="header__close-burger"
       ></button>
-      <nav className='header__menu'>
+      <nav onClick={() => setBurger(false)} className='header__menu'>
         <ul className="header__links">
           <li className="header__item main-href">
             <Link className="header__link link" to="/">
@@ -30,7 +30,7 @@ function Navigation({ burger, setBurger }) {
           </li>
         </ul>
       </nav>
-      <Link className="header__profile" to="/profile">
+      <Link className="header__profile" to="/profile" onClick={() => setBurger(false)}>
         <p className="header__link font link">Аккаунт</p>
         <img
           className="header__profile-icon"
